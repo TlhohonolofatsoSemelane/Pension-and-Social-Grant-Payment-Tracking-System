@@ -1,0 +1,18 @@
+@model PayPoint
+@{
+    ViewData["Title"] = "Delete Pay Point";
+}
+
+<h2>Delete Pay Point</h2>
+<div class="alert alert-warning">Are you sure you want to delete this pay point?</div>
+
+<table class="table table-bordered w-50">
+    <tr><th>Name</th><td>@Model.Name</td></tr>
+    <tr><th>District</th><td>@Model.District</td></tr>
+</table>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

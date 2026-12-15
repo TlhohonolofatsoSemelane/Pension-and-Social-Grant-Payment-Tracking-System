@@ -1,0 +1,27 @@
+@model Payment
+@{
+    ViewData["Title"] = "Mark Payment as Delayed";
+}
+
+<h2>Mark Payment as Delayed</h2>
+
+<table class="table table-bordered w-50">
+    <tr><th>Beneficiary</th><td>@Model.Beneficiary.FullName</td></tr>
+    <tr><th>Month</th><td>@Model.PaymentMonth</td></tr>
+    <tr><th>Amount</th><td>M @Model.Amount.ToString("N2")</td></tr>
+</table>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Delay" method="post">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <div class="mb-3">
+                <label asp-for="DelayReason" class="form-label"></label>
+                <textarea asp-for="DelayReason" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="DelayReason" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-danger">Mark as Delayed</button>
+            <a asp-action="Index" asp-route-month="@Model.PaymentMonth" class="btn btn-secondary">Back</a>
+        </form>
+    </div>
+</div>

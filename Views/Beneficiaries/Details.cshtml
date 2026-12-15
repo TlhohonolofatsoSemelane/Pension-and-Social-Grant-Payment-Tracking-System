@@ -1,0 +1,49 @@
+@model Beneficiary
+@{
+    ViewData["Title"] = "Payment History";
+    List<Payment> payments = ViewBag.Payments;
+}
+
+<h2>Payment History</h2>
+
+<table class="table table-bordered w-75">
+    <tr><th>Full Name</th><td>@Model.FullName</td></tr>
+    <tr><th>National ID</th><td>@Model.NationalId</td></tr>
+    <tr><th>Phone</th><td>@Model.Phone</td></tr>
+    <tr><th>Village / District</th><td>@Model.Village, @Model.District</td></tr>
+    <tr><th>Grant Type</th><td>@Model.GrantType</td></tr>
+    <tr><th>Monthly Amount</th><td>M @Model.MonthlyAmount.ToString("N2")</td></tr>
+    <tr><th>Pay Point</th><td>@Model.PayPoint.Name</td></tr>
+    <tr><th>Status</th><td>@Model.Status</td></tr>
+</table>
+
+<h4>Payments</h4>
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Month</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Paid Date</th>
+            <th>Delay Reason</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (payments.Count == 0)
+        {
+            <tr><td colspan="5" class="text-center">No payments yet</td></tr>
+        }
+        @foreach (Payment p in payments)
+        {
+            <tr>
+                <td>@p.PaymentMonth</td>
+                <td>M @p.Amount.ToString("N2")</td>
+                <td>@p.Status</td>
+                <td>@p.PaidDate?.ToString("dd/MM/yyyy")</td>
+                <td>@p.DelayReason</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">Back</a>

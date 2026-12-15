@@ -1,0 +1,36 @@
+@model List<PayPoint>
+@{
+    ViewData["Title"] = "Pay Points";
+}
+
+<h2>Pay Points</h2>
+<a asp-action="Create" class="btn btn-primary mb-3">Add Pay Point</a>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>District</th>
+            <th>Beneficiaries</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Count == 0)
+        {
+            <tr><td colspan="4" class="text-center">No pay points found</td></tr>
+        }
+        @foreach (PayPoint p in Model)
+        {
+            <tr>
+                <td>@p.Name</td>
+                <td>@p.District</td>
+                <td>@p.Beneficiaries.Count</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@p.Id" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@p.Id" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

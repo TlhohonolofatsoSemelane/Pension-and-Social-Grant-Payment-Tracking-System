@@ -1,0 +1,61 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h2>Pension and Social Grant Payment Tracking System</h2>
+<p>This system keeps records of beneficiaries, pay points and monthly payments so that unpaid and delayed payments can be seen and followed up.</p>
+
+<div class="row mt-4">
+    <div class="col-md-4 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5>Pay Points</h5>
+                <h2>@ViewBag.PayPointCount</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5>Beneficiaries</h5>
+                <h2>@ViewBag.BeneficiaryCount</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5>Active Beneficiaries</h5>
+                <h2>@ViewBag.ActiveCount</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4 class="mt-3">Payments for @ViewBag.Month</h4>
+<div class="row">
+    <div class="col-md-4 mb-3">
+        <div class="card text-center border-success">
+            <div class="card-body">
+                <h5>Paid</h5>
+                <h2 class="text-success">@ViewBag.PaidCount</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card text-center border-warning">
+            <div class="card-body">
+                <h5>Pending</h5>
+                <h2 class="text-warning">@ViewBag.PendingCount</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card text-center border-danger">
+            <div class="card-body">
+                <h5>Delayed</h5>
+                <h2 class="text-danger">@ViewBag.DelayedCount</h2>
+            </div>
+        </div>
+    </div>
+</div>

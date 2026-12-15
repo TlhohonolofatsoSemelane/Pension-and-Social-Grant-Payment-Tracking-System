@@ -1,0 +1,52 @@
+@model ReportViewModel
+@{
+    ViewData["Title"] = "Monthly Report";
+}
+
+<h2>Monthly Report</h2>
+
+<form asp-action="Index" method="get" class="d-flex mb-4 w-50">
+    <input type="month" name="month" value="@Model.Month" class="form-control me-2" />
+    <button type="submit" class="btn btn-primary">Show Report</button>
+</form>
+
+<h4>Summary for @Model.Month</h4>
+<table class="table table-bordered w-50">
+    <tr><th>Total Payments</th><td>@Model.TotalCount</td></tr>
+    <tr><th>Paid</th><td>@Model.PaidCount</td></tr>
+    <tr><th>Pending</th><td>@Model.PendingCount</td></tr>
+    <tr><th>Delayed</th><td>@Model.DelayedCount</td></tr>
+    <tr><th>Amount Already Paid</th><td>M @Model.AmountPaid.ToString("N2")</td></tr>
+    <tr><th>Amount Still To Be Paid</th><td>M @Model.AmountToPay.ToString("N2")</td></tr>
+</table>
+
+<h4>Beneficiaries Still Waiting</h4>
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Beneficiary</th>
+            <th>National ID</th>
+            <th>Pay Point</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Reason</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.UnpaidPayments.Count == 0)
+        {
+            <tr><td colspan="6" class="text-center">Nobody is waiting for this month</td></tr>
+        }
+        @foreach (Payment p in Model.UnpaidPayments)
+        {
+            <tr>
+                <td>@p.Beneficiary.FullName</td>
+                <td>@p.Beneficiary.NationalId</td>
+                <td>@p.Beneficiary.PayPoint.Name</td>
+                <td>M @p.Amount.ToString("N2")</td>
+                <td>@p.Status</td>
+                <td>@p.DelayReason</td>
+            </tr>
+        }
+    </tbody>
+</table>
