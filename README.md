@@ -23,3 +23,26 @@ ASP.NET Core MVC (.NET 8) web application with MySQL (XAMPP).
 - Beneficiaries: register, list, search, edit, Active/Inactive, delete (blocked if they have payments), payment history
 - Monthly payments: create Pending payments for all Active beneficiaries, mark Paid, mark Delayed with reason, back to Pending, filter by month and status
 - Monthly report: counts, amount paid, amount still to pay, list of people still waiting
+
+## Screenshots
+
+### Login
+![Login](screenshots/login.png)
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Pay Points
+![Pay Points](screenshots/pay-points.png)
+
+### Beneficiaries
+![Beneficiaries](screenshots/beneficiaries.png)
+
+### Monthly Payments
+![Payments](screenshots/payments.png)
+
+### Monthly Report
+![Report](screenshots/report.png)
+
+### Database (phpMyAdmin)
+![Database](screenshots/database.png)
