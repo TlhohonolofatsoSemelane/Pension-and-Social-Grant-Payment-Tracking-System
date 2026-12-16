@@ -27,22 +27,22 @@ ASP.NET Core MVC (.NET 8) web application with MySQL (XAMPP).
 ## Screenshots
 
 ### Login
-![Login](screenshots/login.png)
+![Login](Screenshots/login.png)
 
 ### Dashboard
 ![Dashboard](screenshots/dashboard.png)
 
 ### Pay Points
-![Pay Points](screenshots/pay-points.png)
+![Pay Points](Screenshots/pay-points.png)
 
 ### Beneficiaries
-![Beneficiaries](screenshots/beneficiaries.png)
+![Beneficiaries](Screenshots/beneficiaries.png)
 
 ### Monthly Payments
-![Payments](screenshots/payments.png)
+![Payments](Screenshots/payments.png)
 
 ### Monthly Report
-![Report](screenshots/report.png)
+![Report](Screenshots/report.png)
 
 ### Database (phpMyAdmin)
-![Database](screenshots/database.png)
+![Database](Screenshots/database.png)
