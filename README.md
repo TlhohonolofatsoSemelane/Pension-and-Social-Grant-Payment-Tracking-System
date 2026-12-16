@@ -30,7 +30,7 @@ ASP.NET Core MVC (.NET 8) web application with MySQL (XAMPP).
 ![Login](Screenshots/login.png)
 
 ### Dashboard
-![Dashboard](screenshots/dashboard.png)
+![Dashboard](Screenshots/dashboard.png)
 
 ### Pay Points
 ![Pay Points](Screenshots/pay-points.png)
